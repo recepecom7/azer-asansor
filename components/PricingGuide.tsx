@@ -5,26 +5,26 @@ interface PricingGuideProps {
   customNote?: string;
 }
 
-const PRICING_ROWS = [
+const SERVICE_SCOPES = [
   {
     type: "1+1 Daire Taşıma",
-    price: "9.500 TL'den başlayan fiyatlar",
+    scope: "Ücretsiz Keşif & Net Fiyat",
     details: "Ambalajlama, marangozluk, sigortalı taşıma",
   },
   {
     type: "2+1 Daire Taşıma",
-    price: "13.500 TL'den başlayan fiyatlar",
+    scope: "Ücretsiz Keşif & Net Fiyat",
     details: "Tam paketleme, söküm-kurulum, sigortalı taşıma",
   },
   {
     type: "3+1 Daire Taşıma",
-    price: "17.500 TL'den başlayan fiyatlar",
+    scope: "Ücretsiz Keşif & Net Fiyat",
     details: "Geniş araç, 4–5 kişilik ekip, dış cephe asansörü opsiyonu",
   },
   {
     type: "Mobil Asansör Kiralama",
-    price: "3.500 TL'den başlayan fiyatlar",
-    details: "22. kata kadar operatörlü kurulum ve saatlik/günlük hizmet",
+    scope: "Saatlik / Günlük Planlama",
+    details: "22. kata kadar operatörlü kurulum ve güvenli yükleme",
   },
 ];
 
@@ -64,20 +64,20 @@ export function PricingGuide({ district = "Antalya", customNote }: PricingGuideP
           </div>
         </div>
 
-        {/* Pricing Table */}
+        {/* Service Scope & Pricing Factors Table */}
         <div className="bg-gray-900 border border-white/10 rounded-2xl p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-brand-yellow mb-2">
-                Şeffaf Fiyatlandırma
+                Şeffaf Hizmet Kapsamı
               </p>
               <h2 className="text-2xl md:text-3xl font-bold text-white">
-                {district} 2026 Ortalama Nakliyat Fiyat Rehberi
+                {district} Nakliyat Hizmet Kapsamı &amp; Fiyatlandırma
               </h2>
             </div>
             <p className="text-xs text-gray-400 max-w-md">
               {customNote ||
-                "Belirtilen rakamlar şehir içi standart başlangıç fiyatlarıdır; kat sayısı, mesafe ve asansör gereksinimine göre ücretsiz keşif sonrası netleşir."}
+                "Fiyatlar daire büyüklüğü, kat sayısı, mesafe ve asansör gereksinimine göre ücretsiz keşif sonrası sabit olarak belirlenir."}
             </p>
           </div>
 
@@ -86,12 +86,12 @@ export function PricingGuide({ district = "Antalya", customNote }: PricingGuideP
               <thead>
                 <tr className="border-b border-white/15 text-xs uppercase tracking-wider text-gray-400">
                   <th className="py-3 pr-4">Hizmet / Daire Tipi</th>
-                  <th className="py-3 px-4">Başlangıç Fiyatı</th>
-                  <th className="py-3 pl-4 hidden sm:table-cell">Fiyata Dahil Hizmetler</th>
+                  <th className="py-3 px-4">Teklif Modeli</th>
+                  <th className="py-3 pl-4 hidden sm:table-cell">Hizmete Dahil Olanlar</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/10 text-sm">
-                {PRICING_ROWS.map((row) => (
+                {SERVICE_SCOPES.map((row) => (
                   <tr key={row.type} className="hover:bg-white/[0.02]">
                     <td className="py-4 pr-4 font-semibold text-white">
                       <div className="flex items-center gap-2">
@@ -100,8 +100,8 @@ export function PricingGuide({ district = "Antalya", customNote }: PricingGuideP
                       </div>
                       <p className="text-xs text-gray-400 mt-1 sm:hidden">{row.details}</p>
                     </td>
-                    <td className="py-4 px-4 font-bold text-brand-yellow whitespace-nowrap">
-                      {row.price}
+                    <td className="py-4 px-4 font-semibold text-brand-yellow whitespace-nowrap">
+                      {row.scope}
                     </td>
                     <td className="py-4 pl-4 text-gray-300 hidden sm:table-cell">{row.details}</td>
                   </tr>
