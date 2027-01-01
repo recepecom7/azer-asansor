@@ -18,7 +18,7 @@ const REGION_LINKS: [string, string][] = [
     ['Lara', '/lara-evden-eve-nakliyat'],
     ['Aksu', '/aksu-evden-eve-nakliyat'],
     ['Döşemealtı', '/dosemealti-evden-eve-nakliyat'],
-    ['Kemer', '/kemer-evden-eve-nakliyat'],
+    ['Kemer', '/antalya-evden-eve-nakliyat'],
 ];
 
 const CORPORATE_LINKS: [string, string][] = [
@@ -107,7 +107,7 @@ export const Footer = () => {
                         title="Hizmet Bölgeleri"
                         links={REGION_LINKS}
                         moreLabel="Tüm Bölgeler →"
-                        moreHref="/hizmet-bolgeleri"
+                        moreHref="/antalya-hizmet-bolgeleri"
                     />
                     <LinkColumn title="Kurumsal" links={CORPORATE_LINKS} />
                 </div>

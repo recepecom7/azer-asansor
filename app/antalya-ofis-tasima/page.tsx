@@ -102,7 +102,7 @@ const faqItems = [
 ];
 
 export const metadata: Metadata = {
-  title: "Antalya Ofis Taşıma ve Kurumsal Nakliyat | Azer Asansör",
+  title: "Antalya Ofis Taşıma ve Kurumsal Nakliyat",
   description:
     "Antalya ofis taşıma ve kurumsal nakliyat hizmeti. Planlı taşıma, sigortalı süreç, asansörlü destek. Muratpaşa, Kepez, Konyaaltı ve tüm Antalya.",
   alternates: {

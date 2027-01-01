@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Phone, MessageCircle } from 'lucide-react';
 import { GoogleRatingBadge } from './GoogleRatingBadge';
+import { QuickQuoteForm } from './QuickQuoteForm';
 
 // Defaults = homepage hero. Pages passing title/subtitle keep their own content.
 const DEFAULT_EYEBROW = "2011'den beri Antalya'da · 7/24 hizmet";
@@ -27,6 +28,9 @@ interface HeroProps {
     ratingText?: string;
     reviewCount?: number;
     fullHeight?: boolean;
+    showQuickQuote?: boolean;
+    defaultDistrict?: string;
+    pageContext?: string;
 }
 
 export const Hero = ({
@@ -41,6 +45,9 @@ export const Hero = ({
     ratingText,
     reviewCount,
     fullHeight = false,
+    showQuickQuote = false,
+    defaultDistrict = "Antalya Merkez",
+    pageContext,
 }: HeroProps) => {
     const isCustom = Boolean(title || subtitle);
     const resolvedEyebrow = eyebrow ?? (isCustom ? CUSTOM_PAGE_EYEBROW : DEFAULT_EYEBROW);
@@ -67,8 +74,9 @@ export const Hero = ({
             </div>
 
             {/* Content */}
-            <div className={`container mx-auto px-5 md:px-4 relative z-10 ${isCustom ? 'py-6' : 'pt-8 pb-6'} md:py-20`}>
-                <div className="max-w-2xl">
+            <div className={`container mx-auto px-5 md:px-4 relative z-10 ${isCustom ? 'py-8' : 'pt-8 pb-6'} md:py-16`}>
+                <div className={showQuickQuote ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-center' : 'max-w-2xl'}>
+                    <div className={showQuickQuote ? 'lg:col-span-7' : ''}>
                     <p className={`text-brand-yellow font-semibold ${isCustom ? 'text-[15px]' : 'text-[16px]'} md:text-lg mb-3 [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]`}>
                         {resolvedEyebrow}
                     </p>
@@ -115,6 +123,16 @@ export const Hero = ({
                     {subline && <p className="mt-4 text-sm text-gray-100 [text-shadow:0_1px_4px_rgba(0,0,0,0.45)]">
                         {subline}
                     </p>}
+                    </div>
+                    {showQuickQuote && (
+                        <div className="lg:col-span-5">
+                            <QuickQuoteForm
+                                defaultDistrict={defaultDistrict}
+                                pageContext={pageContext || (typeof title === 'string' ? title : DEFAULT_TITLE)}
+                                ctaPosition="hero"
+                            />
+                        </div>
+                    )}
                 </div>
             </div>
         </section>

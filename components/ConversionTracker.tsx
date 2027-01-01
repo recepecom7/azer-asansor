@@ -5,8 +5,8 @@ import { useEffect } from 'react'
 declare global {
   interface Window {
     dataLayer: unknown[]
-    gtag?: (...args: any[]) => void
-    posthog?: { capture: (...args: any[]) => void }
+    gtag?: (...args: unknown[]) => void
+    posthog?: { capture: (...args: unknown[]) => void }
   }
 }
 
@@ -18,7 +18,8 @@ export function ConversionTracker() {
       if (!link) return
 
       const href = link.getAttribute('href') || ''
-      const ctaLocation = link.closest('[data-cta-location]')?.getAttribute('data-cta-location') || 'unknown'
+      const ctaPosition = link.closest('[data-cta-location]')?.getAttribute('data-cta-location') || 'unknown'
+      const pageLocation = window.location.href
 
       if (href.startsWith('tel:')) {
         window.gtag?.('event', 'conversion', {
@@ -26,8 +27,15 @@ export function ConversionTracker() {
           value: 1.0,
           currency: 'TRY',
         })
-        window.gtag?.('event', 'phone_click', { event_category: 'contact', cta_location: ctaLocation })
-        window.posthog?.capture('phone_clicked', { cta_location: ctaLocation })
+        window.gtag?.('event', 'phone_call_click', {
+          event_category: 'contact',
+          page_location: pageLocation,
+          cta_position: ctaPosition,
+        })
+        window.posthog?.capture('phone_clicked', {
+          cta_location: ctaPosition,
+          page_location: pageLocation,
+        })
       }
 
       if (href.includes('wa.me') || href.includes('whatsapp.com')) {
@@ -36,8 +44,15 @@ export function ConversionTracker() {
           value: 1.0,
           currency: 'TRY',
         })
-        window.gtag?.('event', 'whatsapp_click', { event_category: 'contact', cta_location: ctaLocation })
-        window.posthog?.capture('whatsapp_clicked', { cta_location: ctaLocation })
+        window.gtag?.('event', 'whatsapp_click', {
+          event_category: 'contact',
+          page_location: pageLocation,
+          cta_position: ctaPosition,
+        })
+        window.posthog?.capture('whatsapp_clicked', {
+          cta_location: ctaPosition,
+          page_location: pageLocation,
+        })
       }
     }
 

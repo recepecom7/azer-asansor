@@ -126,7 +126,11 @@ export function ContactForm() {
             value: 1.0,
             currency: "TRY",
           });
-          window.gtag("event", "form_submit", { event_category: "contact" });
+          window.gtag("event", "quote_form_submit", {
+            event_category: "contact",
+            page_location: window.location.href,
+            cta_position: "contact_form",
+          });
         }
 
         if (typeof window !== "undefined" && window.posthog) {

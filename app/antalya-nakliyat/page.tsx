@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
@@ -8,6 +7,8 @@ import { FAQ } from "@/components/FAQ";
 import { Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
 import { Breadcrumb, BreadcrumbItem } from "@/components/Breadcrumb";
+import { PricingGuide } from "@/components/PricingGuide";
+import { ServiceSchema } from "@/components/ServiceSchema";
 import { getPlaceDetails } from "@/lib/googlePlaces";
 import { Phone, MessageCircle, Check } from "lucide-react";
 
@@ -174,24 +175,34 @@ export default async function AntalyaNakliyatPage() {
 
   return (
     <main className="min-h-screen bg-brand-beige">
-      <Script
+      <ServiceSchema
         id="service-schema-antalya-nakliyat"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        name="Antalya Nakliyat Hizmetleri"
+        serviceType="Nakliyat ve Taşımacılık"
+        url={PAGE_URL}
+        description="Antalya genelinde evden eve nakliyat, ofis taşıma, şehirlerarası nakliyat ve 22. kata kadar mobil asansör kiralama."
+        areaServed={["Muratpaşa", "Konyaaltı", "Lara", "Kepez", "Aksu", "Döşemealtı", "Kemer", "Antalya"]}
+        rating={rating}
+        reviewCount={reviewCount}
       />
       <Header />
       <Breadcrumb items={breadcrumbItems} schemaId="breadcrumb-schema-antalya-nakliyat" />
 
       <Hero
-        title="Antalya Nakliyat Hizmetleri"
+        title="Antalya Nakliyat Firması — Ev, Ofis & Asansörlü Taşıma"
         subtitle="Evden eve, ofis ve şehirlerarası taşımada tek ekiple çalışıyoruz. Yüksek katlarda 22. kata kadar ulaşan mobil asansörümüzle eşyalarınızı merdiven kullanmadan taşıyoruz. Muratpaşa, Konyaaltı, Lara, Kepez, Aksu, Döşemealtı ve Kemer'de hizmet veriyoruz."
         eyebrow="Antalya'da Güvenilir Nakliyat Firması"
         checklist={["Evden Eve ve Ofis Taşıma", "Şehirlerarası Nakliyat", "22. Kata Kadar Mobil Asansör", "Sigortalı Taşıma"]}
         subline="Antalya'da ev, ofis ve şehirlerarası nakliyatta yerel, hızlı ve güvenli çözüm."
+        showQuickQuote
+        defaultDistrict="Antalya Merkez"
+        pageContext="Antalya Nakliyat Firması"
         showRating
         ratingText={ratingText}
         reviewCount={reviewCount}
       />
+
+      <PricingGuide district="Antalya" />
 
       <section className="py-14 bg-brand-black text-white">
         <div className="container mx-auto px-4 max-w-6xl">

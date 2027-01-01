@@ -12,7 +12,7 @@ const DISTRICTS: Area[] = [
   { label: "Lara", href: "/lara-evden-eve-nakliyat" },
   { label: "Aksu", href: "/aksu-evden-eve-nakliyat" },
   { label: "Döşemealtı", href: "/dosemealti-evden-eve-nakliyat" },
-  { label: "Kemer", href: "/kemer-evden-eve-nakliyat" },
+  { label: "Kemer", href: "/antalya-evden-eve-nakliyat" },
 ];
 
 const CITIES: Area[] = [

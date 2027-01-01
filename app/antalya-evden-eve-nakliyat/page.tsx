@@ -7,6 +7,8 @@ import { FAQ } from "@/components/FAQ";
 import { Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
 import { Breadcrumb, BreadcrumbItem } from "@/components/Breadcrumb";
+import { PricingGuide } from "@/components/PricingGuide";
+import { ServiceSchema } from "@/components/ServiceSchema";
 import { getPlaceDetails } from "@/lib/googlePlaces";
 import { Phone, MessageCircle, ShieldCheck, Package, MapPin, Clock, Star } from "lucide-react";
 
@@ -164,24 +166,34 @@ export default async function EvdenEveNakliyatPage() {
 
   return (
     <main className="min-h-screen bg-brand-beige">
-      <script
+      <ServiceSchema
         id="service-schema-evden-eve-nakliyat"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        name="Antalya Evden Eve Nakliyat"
+        serviceType="Evden Eve Nakliyat"
+        url="https://www.azerasansor.com/antalya-evden-eve-nakliyat"
+        description="Antalya genelinde sigortalı, ambalajlı, marangozlu ve 22. kata kadar dış cephe asansörlü evden eve nakliyat hizmeti."
+        areaServed={["Muratpaşa", "Kepez", "Konyaaltı", "Lara", "Aksu", "Döşemealtı", "Antalya"]}
+        rating={rating}
+        reviewCount={reviewCount}
       />
       <Header />
       <Breadcrumb items={breadcrumbItems} schemaId="breadcrumb-schema-evden-eve-nakliyat" />
 
       <Hero
-        title="Antalya Evden Eve Nakliyat"
+        title="Antalya Evden Eve Nakliyat — Sigortalı & Asansörlü Taşıma"
         subtitle="Ev eşyalarınızı paketleme, söküm ve kurulum, taşıma ve yeni evinizde yerleştirme dahil tek ekiple taşıyoruz. Yüksek katlarda 22. kata kadar ulaşan mobil asansör kullanıyoruz. Muratpaşa, Kepez, Konyaaltı, Lara, Aksu ve Döşemealtı'nda aktif hizmet veriyoruz."
         eyebrow="Antalya'da Sigortalı Evden Eve Nakliyat"
         checklist={["Paketleme ve Ambalajlama", "Mobilya Söküm ve Kurulum", "Sigortalı Taşıma", "Aynı Gün Hizmet İmkânı"]}
         subline="Antalya'da evden eve nakliyatta yerel, hızlı ve güvenli çözüm."
+        showQuickQuote
+        defaultDistrict="Antalya Merkez"
+        pageContext="Antalya Evden Eve Nakliyat"
         showRating
         ratingText={ratingText}
         reviewCount={reviewCount}
       />
+
+      <PricingGuide district="Antalya" />
 
       {/* ── LEAD CAPTURE FORM ─────────────────────────────────────────────────── */}
       <section

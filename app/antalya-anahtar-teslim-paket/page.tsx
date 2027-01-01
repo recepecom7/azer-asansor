@@ -44,7 +44,7 @@ const faqItems = [
 ];
 
 export const metadata: Metadata = {
-  title: "Antalya Anahtar Teslim Nakliyat | Azer Asansör",
+  title: "Antalya Anahtar Teslim Nakliyat",
   description:
     "Antalya anahtar teslim nakliyat. Paketleme, demontaj, taşıma ve kurulum tek ekipten. Fiyat için hemen arayın.",
   alternates: {
